@@ -1,0 +1,12 @@
+name: Menu Link Attributes
+type: module
+description: 'Allows you to add attributes to menu links.'
+core_version_requirement: ^10 || ^11 || ^12
+dependencies:
+  - drupal:menu_link_content
+configure: menu_link_attributes.config
+
+# Information added by Drupal.org packaging script on 2026-12-10
+version: '8.x-1.13'
+project: 'menu_link_attributes'
+datestamp: 1796899947

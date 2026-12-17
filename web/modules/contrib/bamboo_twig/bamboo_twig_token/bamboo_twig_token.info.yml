@@ -1,0 +1,13 @@
+name: Bamboo Twig - Token
+description: 'Several "Token" Twig extensions.'
+package: Bamboo Twig
+type: module
+core_version_requirement: ^10.5 || ^11 || ^12
+
+dependencies:
+ - bamboo_twig:bamboo_twig
+
+# Information added by Drupal.org packaging script on 2026-12-11
+version: '6.0.10'
+project: 'bamboo_twig'
+datestamp: 1796982799

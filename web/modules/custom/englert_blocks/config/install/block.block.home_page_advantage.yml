@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - englert_blocks
+  theme:
+    - englert_theme
+id: home_page_advantage
+theme: englert_theme
+region: content
+weight: 1
+provider: englert_blocks
+plugin: home_advantage_block
+settings:
+  id: home_advantage_block
+  label: 'Homepage Advantage Section'
+  label_display: false
+  provider: englert_blocks
+  heading: 'The Englert Advantage'
+  description: 'Englert Inc. is the gold standard for commercial and residential metal roofing and gutter systems. For over 50 years, we have been a leading metal roofing and gutter manufacturer, consistently innovating and improving the quality of our products to meet the ongoing challenges of a changing world.'
+  cta_text: 'Learn More'
+  cta_link: '#'
+  quality: 'Quality'
+  scalability: 'Scalability'
+  innovation: 'Innovation'
+  support: 'Support'

@@ -1,0 +1,22 @@
+{#
+/**
+ * @file
+ * Custom template for Module 1 (image_caption_description).
+ */
+#}
+<div{{ attributes }}>
+  <section id="ContactMedium">
+    <div class="section-wrap clearfix" style="clip-path: url(#my-clip-path-); -ms-mask:url(#my-clip-path-); -webkit-clip-path: url(#my-clip-path-);">
+      {% for key, item in content.field_image_caption_description %}
+        {% if key|first != '#' %}
+          {{ item }}
+        {% endif %}
+      {% endfor %}
+    </div>
+    <svg class="svg">
+      <clipPath id="my-clip-path-" clipPathUnits="objectBoundingBox">
+        <path d="M1,0.907 C1,0.907,0.667,0.906,0.667,0.906 C0.667,0.906,0.188,0.999,0.188,0.999 C0.188,0.999,0.176,1,0.165,0.999 C0.154,0.997,0.143,0.99,0.143,0.99 C0.143,0.99,0,0.903,0,0.903 C0,0.903,0,0.106,0,0.106 C0,0.106,0.333,0.106,0.333,0.106 C0.333,0.106,0.821,0.002,0.821,0.002 C0.821,0.002,0.833,-0.001,0.844,0.001 C0.856,0.003,0.866,0.01,0.866,0.01 C0.866,0.01,1,0.109,1,0.109 C1,0.109,1,0.907,1,0.907"></path>
+      </clipPath>
+    </svg>
+  </section>
+</div>

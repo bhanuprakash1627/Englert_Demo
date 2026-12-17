@@ -1,0 +1,11 @@
+# Local DDEV & temp files
+.ddev/
+*.sql
+*.sql.gz
+*.zip
+temp_web/
+unzip.php
+fix-vendor.php
+
+# Keep live uploaded media & compiled PHP cache untouched on server
+web/sites/default/files/

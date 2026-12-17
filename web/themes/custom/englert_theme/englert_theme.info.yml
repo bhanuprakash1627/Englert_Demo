@@ -1,0 +1,14 @@
+name: 'Englert Theme'
+type: theme
+description: 'Custom Twig-driven demo theme replicating Englert infrastructure styling.'
+core_version_requirement: ^10 || ^11
+base theme: stable9
+libraries:
+  - englert_theme/global-styling
+regions:
+  pre_header: 'Pre Header (Contact Phone)'
+  main_navigation: 'Main Navigation'
+  search_form: 'Search Form'
+  mobile_navigation: 'Mobile Navigation'
+  content: 'Main Content'
+  footer: 'Footer Content'

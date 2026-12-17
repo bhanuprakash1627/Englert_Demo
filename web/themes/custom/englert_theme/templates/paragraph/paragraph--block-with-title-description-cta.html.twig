@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Custom template for the Block with Title, Description, CTA paragraph.
+ */
+#}
+{% set cta_url = paragraph.field_cta_link_text.0.url ? paragraph.field_cta_link_text.0.url.toString() : '/visualizer' %}
+{% set cta_title = paragraph.field_cta_link_text.0.title ?: 'START DESIGNING'|t %}
+{% set media_entity = paragraph.field_visualizer_gif.entity %}
+{% set gif_uri = media_entity.field_media_video_file.entity.uri.value ?? media_entity.field_media_image.entity.uri.value %}
+{% set gif_url = gif_uri ? file_url(gif_uri) : '' %}
+
+<div{{ attributes }}>
+  <div id="Visualizer"{% if gif_url %} style="background-image: url({{ gif_url }});"{% endif %}>
+    <div class="inner-content-holder">
+      <div class="vis-inner">
+        <div class="container">
+          <div class="row vertical-align-middle">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+              <div class="content-wrap">
+                {% if paragraph.field_title.value %}
+                  <h2>{{ paragraph.field_title.value }}</h2>
+                {% endif %}
+                {% if paragraph.field_description.value %}
+                  <p>{{ paragraph.field_description.value }}</p>
+                {% endif %}
+                {% if paragraph.field_cta_link_text.0 %}
+                  <a href="{{ cta_url }}" class="primary-btn" role="link"><span class="arrow"><i class="fa fa-arrow-icon"></i></span><span class="learn-mr">{{ cta_title }}</span><span class="sr-only">See how a metal roof will look on your building</span></a>
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-6"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

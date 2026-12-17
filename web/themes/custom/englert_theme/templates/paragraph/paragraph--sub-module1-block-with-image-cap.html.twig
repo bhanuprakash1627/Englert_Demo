@@ -1,0 +1,45 @@
+{% set cta_url = content.field_cta_link|render|striptags|trim %}
+{% set cta_label = content.field_cta_text|render|striptags|trim %}
+{% set cta_alt = content.field_cta_alt_text|render|striptags|trim %}
+{% set title_text = content.field_title|render|striptags|trim %}
+{% set title_slug = title_text|lower|replace({' ': '', '&': 'and', '-': ''}) %}
+
+{# Original full-size image URL & alt text #}
+{% set media_entity = paragraph.field_image.entity %}
+{% set image_uri = media_entity ? media_entity.field_media_image.entity.uri.value : '' %}
+{% set image_url = image_uri ? file_url(image_uri) : '' %}
+{% set image_alt = media_entity ? media_entity.field_media_image.alt : title_text %}
+
+<a href="{{ cta_url }}" class="each-section" style="background-image: url({{ image_url }});">
+  <div class="mobile-img-show" style="clip-path: url(#my-clip-path-mob-{{ title_slug }}); -ms-mask: url(#my-clip-path-mob-{{ title_slug }}); -webkit-clip-path: url(#my-clip-path-mob-{{ title_slug }});">
+    {% if image_url %}
+      <img loading="lazy" src="{{ image_url }}" alt="{{ image_alt }}" width="960" height="600">
+    {% endif %}
+    <svg class="svg" width="0" height="0">
+      <clipPath id="my-clip-path-mob-{{ title_slug }}" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.218 L0.263,0.218 L0.695,0.007 C0.695,0.007,0.723,-0.004,0.749,0.002 C0.776,0.008,0.8,0.031,0.8,0.031 L1,0.218 L1,1 L0,1 L0,0.218"></path>
+      </clipPath>
+    </svg>
+  </div>
+
+  <div class="description">
+    <h2 role="heading" aria-level="3">{{ title_text }}</h2>
+    <div class="desc-content">
+      {{ content.field_description_ }}
+      {% if cta_label %}
+        <div class="primary-btn"><span class="arrow"><i class="fa fa-arrow-icon" role="presentation"></i></span><span class="learn-mr">Learn more</span><span class="sr-only" aria-hidden="true">Learn how Englert helps contractors</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+  {# Mobile bottom clip-path included on the 3rd card ("Home and Building Owners") #}
+  {% if 'home' in title_slug %}
+    <div class="mob-botom-clip" style="clip-path: url(#my-clip-path-mob-hbo-text); -ms-mask: url(#my-clip-path-mob-hbo-text); -webkit-clip-path: url(#my-clip-path-mob-hbo-text);">
+      <svg class="svg" width="0" height="0">
+        <clipPath id="my-clip-path-mob-hbo-text" clipPathUnits="objectBoundingBox">
+          <path d="M1,0.155 H0.737 L0.305,0.975 s-0.028,0.042,-0.055,0.018 s-0.051,-0.112,-0.051,-0.112 L0,0.299 V0 H1"></path>
+        </clipPath>
+      </svg>
+    </div>
+  {% endif %}
+</a>

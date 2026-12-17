@@ -1,0 +1,43 @@
+<header id="Header" class="site-header">
+  <div class="container">
+    <div class="row vertical-align-middle">
+        <div class="pre-header" aria-label="Contact Number">
+           <a href="tel:8004866350"><i class="fa fa-search" aria-hidden="true"></i>  1.800.ENGLERT</a>
+        </div>
+      <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-3">
+           
+        <div class="logo-holder">
+          <a href="{{ front_page }}" class="logo-anchor" aria-label="Englert home">
+            <img src="/themes/custom/englert_theme/images/englert-logo-white.svg" alt="Englert" class="white-logo">
+            <img src="/themes/custom/englert_theme/images/englert-logo-black.svg" alt="Englert" class="black-logo">
+          </a>
+        </div>
+      </div>  
+
+      <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 col-xl-9">
+        <div class="navigation">
+          <div class="menu-section">
+
+            {% if page.main_navigation %}
+              {{ page.main_navigation }}
+            {% endif %}
+
+            <ul class="search-wrapper" aria-hidden="false">
+              <li class="search">
+                <a href="#" aria-label="Search input field popup" id="search-focus">
+                  <span class="search-icon"><i class="fa fa-search-icon" aria-hidden="true"></i></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="front-page" id="main-content">
+  {{ page.content }}
+</main>
+
+{{ page.footer }}

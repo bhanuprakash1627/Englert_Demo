@@ -1,0 +1,13 @@
+name: Bamboo Twig test
+description: Support module for Bamboo Twig testing.
+package: Testing
+type: module
+core_version_requirement: ^10.5 || ^11 || ^12
+
+dependencies:
+  - drupal:bamboo_twig
+
+# Information added by Drupal.org packaging script on 2026-12-11
+version: '6.0.10'
+project: 'bamboo_twig'
+datestamp: 1796982799

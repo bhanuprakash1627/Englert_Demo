@@ -1,0 +1,37 @@
+<div class="latest-articles-section">
+  <h2 class="latest-articles-heading">Latest Articles</h2>
+
+  <div class="latest-articles-slider-wrapper">
+    <button class="slider-prev" aria-label="Previous">&#10094;</button>
+
+    <div class="latest-articles-slider">
+      {% for row in rows %}
+        <div class="article-slide-card">
+          <div class="article-card-inner">
+            <div class="article-card-image">
+              {{ row.content['#view'].style_plugin.getField(loop.index0, 'field_media_image') }}
+            </div>
+            <div class="article-card-content">
+              <h3 class="article-card-title">
+                {{ row.content['#view'].style_plugin.getField(loop.index0, 'title') }}
+              </h3>
+              <div class="article-card-body">
+                <p>{{ row.content['#view'].style_plugin.getField(loop.index0, 'field_blog_post_body') }}</p>
+              </div>
+              <div class="article-card-cta">
+                <a href="{{ row.content['#view'].style_plugin.getField(loop.index0, 'view_node')|striptags|trim }}" class="btn-view-article">
+                  <span class="btn-arrow-circle">&#8594;</span>
+                  <span class="btn-label">{{ row.content['#view'].style_plugin.getField(loop.index0, 'field_cta_text')|striptags|trim ?: 'VIEW ARTICLE' }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="slider-next" aria-label="Next">&#10095;</button>
+  </div>
+
+  <div class="latest-articles-dots"></div>
+</div>

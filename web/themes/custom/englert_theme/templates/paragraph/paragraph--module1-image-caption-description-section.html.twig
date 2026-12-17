@@ -1,0 +1,11 @@
+<div{{ attributes.addClass('section-wrap', 'clearfix') }} style="clip-path: url(#my-clip-path-); -ms-mask: url(#my-clip-path-); -webkit-clip-path: url(#my-clip-path-);">
+  <svg class="svg" aria-hidden="true" role="presentation" width="0" height="0">
+    <clipPath id="my-clip-path-" clipPathUnits="objectBoundingBox">
+      <path d="M1,0.907 C1,0.907,0.667,0.906,0.667,0.906 C0.667,0.906,0.188,0.999,0.188,0.999 C0.188,0.999,0.176,1,0.165,0.999 C0.154,0.997,0.143,0.99,0.143,0.99 C0.143,0.99,0,0.903,0,0.903 C0,0.903,0,0.106,0,0.106 C0,0.106,0.333,0.106,0.333,0.106 C0.333,0.106,0.821,0.002,0.821,0.002 C0.821,0.002,0.833,-0.001,0.844,0.001 C0.856,0.003,0.866,0.01,0.866,0.01 C0.866,0.01,1,0.109,1,0.109 C1,0.109,1,0.907,1,0.907"></path>
+    </clipPath>
+  </svg>
+
+  {% for key, item in content.field_select_sub_module|filter((v, k) => k|first != '#') %}
+    {{ item }}
+  {% endfor %}
+</div>

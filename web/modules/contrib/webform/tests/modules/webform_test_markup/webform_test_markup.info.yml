@@ -1,0 +1,11 @@
+name: 'Webform Markup test'
+type: module
+description: 'Support module for webform markup testing.'
+package: Testing
+dependencies:
+  - 'webform:webform'
+
+# Information added by Drupal.org packaging script on 2026-12-09
+version: '6.3.2'
+project: 'webform'
+datestamp: 1796837465

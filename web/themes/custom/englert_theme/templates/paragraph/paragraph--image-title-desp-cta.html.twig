@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Custom template for Submodule 4 (image_title_desp_cta).
+ */
+#}
+{% set title = paragraph.field_title.value %}
+{% set description = paragraph.field_description.value %}
+{% set media_entity = paragraph.field_image.entity %}
+{% set image_uri = media_entity.field_media_image.entity.uri.value %}
+{% set image_alt = media_entity.field_media_image.alt ?: title %}
+{% set cta_url = paragraph.field_cta_url.value ?: '/' %}
+{% set cta_text = paragraph.field_cta_text.value ?: 'View More'|t %}
+
+<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
+  <div class="resource-wrap resource">
+    <div class="img-wrap" style="clip-path: url(#my-clip-path-resource); -ms-mask:url(#my-clip-path-resource);">
+      {% if image_uri %}
+        <img loading="lazy" src="{{ file_url(image_uri) }}" alt="{{ image_alt }}" width="960" height="530">
+      {% endif %}
+      <svg class="svg">
+        <clipPath id="my-clip-path-resource" clipPathUnits="objectBoundingBox">
+          <path d="M0.189,0.998 C0.181,1,0.173,1,0.165,0.999 C0.158,0.997,0.15,0.994,0.144,0.988 L0,0.858 L0,0 L1,0 L1,0.765 L0.189,0.998"></path>
+        </clipPath>
+      </svg>
+    </div>
+    <div class="description">
+      {% if title %}
+        <h2>{{ title }}</h2>
+      {% endif %}
+      {% if description %}
+        <p>{{ description }}</p>
+      {% endif %}
+      {% if cta_text %}
+        <a href="{{ cta_url }}" class="primary-btn" role="link"><span class="arrow"><i class="fa fa-arrow-icon"></i></span><span class="learn-mr">{{ cta_text }}</span><span class="sr-only">{{ title }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+</div>

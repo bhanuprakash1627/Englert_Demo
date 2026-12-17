@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Custom theme override for the Photo Gallery - Home page block view.
+ */
+#}
+<div{{ attributes }}>
+  <section id="PhotoGallery">
+    <div class="container">
+      <h3>{{ 'Photo Gallery'|t }}</h3>
+      <div class="photo-gallery-wrap">
+        <div class="cards-box">
+          {% for row in rows[0]['#rows'] %}
+            {% set image_url = file_url(row['#row']._relationship_entities.field_gallery_image.field_media_image.entity.uri.value) %}
+            {% set image_alt = row['#row']._relationship_entities.field_gallery_image.field_media_image.alt %}
+            <div class="card" data-slide="{{ loop.index0 }}">
+              <img loading="lazy" src="{{ image_url }}" width="960" height="530" alt="{{ image_alt }}" typeof="foaf:Image">
+            </div>
+          {% endfor %}
+          &nbsp;
+        </div>
+        <button id="card-nav-prev" data-val="prev" class="card-nav" title="Previous"><i class="fa fa-down-arrow"></i></button>
+        <button id="card-nav-next" data-val="next" class="card-nav" title="Next"><i class="fa fa-down-arrow"></i></button>
+        <ul id="pagination">
+          {% for row in rows[0]['#rows'] %}
+            <li class="{{ loop.first ? 'active' : '' }}" data="{{ loop.index0 }}"></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <a href="/photos" class="primary-btn" role="link"><span class="arrow"><i class="fa fa-arrow-icon"></i></span><span class="learn-mr">VIEW All PHOTOS</span><span class="sr-only">View photos of metal roofs and metal roofing panels</span></a>
+    </div>
+  </section>
+</div>
+
+

@@ -1,0 +1,24 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - englert_blocks
+  theme:
+    - englert_theme
+id: home_page_contractor
+theme: englert_theme
+region: content
+weight: 2
+provider: englert_blocks
+plugin: home_card_block
+settings:
+  id: home_card_block
+  label: 'Homepage Contractors Card'
+  label_display: false
+  provider: englert_blocks
+  heading: 'Contractors'
+  body: 'As a contractor working on a roofing project, you think about a lot of details: product quality, installation issues, material availability, costs and permits. At Englert, our commitment to contractors starts with the quality and sustainability of our products, matched by our excellent customer service.'
+  link_text: 'Learn More'
+  link_url: '#'
+  image: '/themes/custom/englert_theme/images/contracts.jpg'
+  style_class: 'contractors-section'

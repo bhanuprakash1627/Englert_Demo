@@ -1,0 +1,35 @@
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+  ]
+%}
+{% block paragraph %}
+  {% block content %} 
+    <section id="EnglertAdvantage">
+      <div class="container">
+        <h2>{{ content.field_title }}</h2>
+        <div class="advantage-wrap">
+        {% for key, item in content.field_icon_and_caption|filter((value, key) => key|first != '#') %}
+          {% set sub_paragraph = item['#paragraph'] %}
+          {% set caption_text = sub_paragraph.field_caption.value|raw %}
+          <div class="each-advantage">
+            <div class="image-wrap">
+              {% if sub_paragraph.field_icon.entity and sub_paragraph.field_icon.entity.field_media_image.entity %}
+                
+              {% else %}
+                {% set icon = caption_text|lower %}
+                <i class="fa fa-{{ icon }}" aria-hidden="true"></i>
+              {% endif %}
+            </div>
+            <span>{{ caption_text }}</span>
+          </div>
+        {% endfor %}
+        </div>
+        {{ content.field_description }}
+        <a href="{{ content.field_cta_link_text.0['#url'] }}" class="primary-btn" role="link"><span class="arrow"><i class="fa fa-arrow-icon"></i></span><span class="learn-mr">{{ content.field_cta_link_text.0['#title'] }}</span><span class="sr-only">{{- content.field_cta_|raw|render|striptags|trim -}}</span></a>
+      </div>
+    </section>
+  {% endblock %}
+{% endblock paragraph %}

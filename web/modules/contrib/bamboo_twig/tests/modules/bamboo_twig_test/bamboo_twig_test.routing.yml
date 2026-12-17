@@ -1,0 +1,143 @@
+bamboo_twig_test.loader:
+    path: '/bamboo-twig-loader'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testLoader'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.loader_revision:
+    path: '/bamboo-twig-loader-revision'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testLoaderRevision'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.render:
+    path: '/bamboo-twig-render'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testRender'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.render_revision:
+    path: '/bamboo-twig-render-revision'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testRenderRevision'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.security:
+    path: '/bamboo-twig-security'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testSecurity'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.config:
+    path: '/bamboo-twig-config'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testConfig'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.file:
+    path: '/bamboo-twig-file'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testFile'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.path:
+    path: '/bamboo-twig-path'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testPath'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.i18n:
+    path: '/bamboo-twig-i18n'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testI18n'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.extensions:
+    path: '/bamboo-twig-extensions'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testExtensions'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.token:
+    path: '/bamboo-twig-token'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testToken'
+    requirements:
+        _permission: 'access content'
+
+bamboo_twig_test.cacheable:
+    path: '/bamboo-twig-cacheable'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\TestsController::testCacheable'
+    requirements:
+        _permission: 'access content'
+
+################
+# Performance (Gander) testing.
+################
+
+bamboo_twig_test.performance.loader:
+    path: '/bamboo-twig/perf/loader/{function}/{iterations}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\LoaderPerformanceTestController::load'
+        iterations: 1
+    requirements:
+        _permission: 'access content'
+        function: 'entity|entity_revision|field|current_user|image|entities'
+        iterations: '\d+'
+
+bamboo_twig_test.performance.render:
+    path: '/bamboo-twig/perf/render/{function}/{iterations}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\RenderPerformanceTestController::render'
+        iterations: 1
+    requirements:
+        _permission: 'access content'
+        function: 'entity|field|block|region|views|menu|image_style|image_style_preprocess|form'
+        iterations: '\d+'
+
+bamboo_twig_test.performance.render.page:
+    path: '/bamboo-twig/perf/render-page/{function}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\RenderPerformanceTestController::page'
+    requirements:
+        _permission: 'access content'
+        function: 'entity|field|block|region|views|menu|image_style|image_style_preprocess|form'
+
+bamboo_twig_test.performance.cacheable:
+    path: '/bamboo-twig/perf/cacheable/{metadata}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\CacheablePerformanceTestController::attach'
+    requirements:
+        _permission: 'access content'
+        metadata: 'none|tags|max_age|contexts'
+
+bamboo_twig_test.performance.config:
+    path: '/bamboo-twig/perf/config/{function}/{iterations}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\ConfigPerformanceTestController::call'
+        iterations: 1
+    requirements:
+        _permission: 'access content'
+        function: 'settings|config|state'
+        iterations: '\d+'
+
+bamboo_twig_test.performance.security:
+    path: '/bamboo-twig/perf/security/{function}/{iterations}'
+    defaults:
+        _controller: '\Drupal\bamboo_twig_test\Controller\Performance\SecurityPerformanceTestController::call'
+        iterations: 1
+    requirements:
+        _permission: 'access content'
+        function: 'permission|permissions|role|roles'
+        iterations: '\d+'

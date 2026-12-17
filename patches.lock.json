@@ -1,0 +1,17 @@
+{
+    "_hash": "2e8327dac981dcc6d8458b1fe6e95a19cb4adf2c6aab2869b5c283552ddad89f",
+    "patches": {
+        "drupal/we_megamenu": [
+            {
+                "package": "drupal/we_megamenu",
+                "description": "Fix col_content on null guard check error when adding sub-links",
+                "url": "https://drupal.org",
+                "sha256": "56dd3fb5a27955c693f02c5ad39bc5c2920c57ed64f97697787c2104c6af1bf7",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

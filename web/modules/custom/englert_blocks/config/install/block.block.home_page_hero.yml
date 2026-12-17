@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - englert_blocks
+  theme:
+    - englert_theme
+id: home_page_hero
+theme: englert_theme
+region: content
+weight: 0
+provider: englert_blocks
+plugin: home_hero_block
+settings:
+  id: home_hero_block
+  label: 'Homepage Hero Banner'
+  label_display: false
+  provider: englert_blocks
+  title: 'Metal Roofing & Gutter Solutions'
+  subtitle: 'That Stand the Test of Time'
+  cta_text: 'Scroll to advantage section'
+  cta_link: '#EnglertAdvantage'
+  background_image: '/themes/custom/englert_theme/images/homepage-banner.jpg'

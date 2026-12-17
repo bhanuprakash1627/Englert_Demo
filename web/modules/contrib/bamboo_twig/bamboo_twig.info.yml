@@ -1,0 +1,10 @@
+name: Bamboo Twig
+description: 'Several Twig extensions with some useful functions and filters that can improve development experience.'
+package: Bamboo Twig
+type: module
+core_version_requirement: ^10.5 || ^11 || ^12
+
+# Information added by Drupal.org packaging script on 2026-12-11
+version: '6.0.10'
+project: 'bamboo_twig'
+datestamp: 1796982799

@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - englert_blocks
+  theme:
+    - englert_theme
+id: home_page_footer
+theme: englert_theme
+region: footer
+weight: 0
+provider: englert_blocks
+plugin: home_footer_block
+settings:
+  id: home_footer_block
+  label: 'Homepage Footer'
+  label_display: false
+  provider: englert_blocks
+  branding_text: 'Reliable metal roofing and gutter solutions built to perform for generations.'
+  phone: '1.800.ENGLERT'
+  phone_url: 'tel:18003645378'
+  cta_text: 'Contact an Expert'
+  cta_link: '#'

@@ -1,0 +1,53 @@
+{% set banner_url = '/themes/custom/englert_theme/images/blog-inner-pages-banner.jpg' %}
+
+{% if node.field_banner_image is defined and not node.field_banner_image.isEmpty() %}
+  {% set banner_entity = node.field_banner_image.entity %}
+  {% if banner_entity.uri is defined %}
+    {# Standard Image Field #}
+    {% set banner_url = file_url(banner_entity.uri.value) %}
+  {% elseif banner_entity.field_media_image is defined and not banner_entity.field_media_image.isEmpty() %}
+    {# Media Library Image Field #}
+    {% set banner_url = file_url(banner_entity.field_media_image.entity.uri.value) %}
+  {% endif %}
+{% endif %}
+
+{% set banner_heading = (node.field_title is defined and not node.field_title.isEmpty())
+  ? node.field_title.value
+  : label %}
+
+<article{{ attributes }}>
+  {# 1. Curved Hero Banner with field_banner_image as Background & field_title Overlay #}
+  <section class="innerpage-banner-section">
+    <div class="innerpage-banner-bg" style="background-image: url('{{ banner_url }}');">
+      <div class="innerpage-banner-overlay"></div>
+    </div>
+
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute;">
+      <defs>
+        <clipPath id="innerpage-banner-path" clipPathUnits="objectBoundingBox">
+          <path d="M0,0 H1 V0.72 L0.15,0.98 Q0.11,0.99 0.08,0.96 L0,0.82 Z"></path>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="container innerpage-banner-content">
+      <h1 class="innerpage-banner-title">{{ banner_heading }}</h1>
+    </div>
+  </section>
+
+  {# 2. Breadcrumb Below Banner #}
+  <div class="container">
+    <nav class="innerpage-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span class="current">{{ label }}</span>
+    </nav>
+  </div>
+
+  {# 3. Centered Body Content #}
+  <div class="container">
+    <div class="about-inner-wrap">
+      {{ content|without('field_banner_image', 'field_title', 'links') }}
+    </div>
+  </div>
+</article>

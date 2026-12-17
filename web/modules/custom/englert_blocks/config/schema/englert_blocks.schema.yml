@@ -1,0 +1,111 @@
+block.settings.home_hero_block:
+  type: block_settings
+  label: 'Homepage hero block settings'
+  mapping:
+    title:
+      type: string
+      label: 'Main title'
+    subtitle:
+      type: string
+      label: 'Subtitle'
+    cta_text:
+      type: string
+      label: 'CTA text'
+    cta_link:
+      type: string
+      label: 'CTA link'
+    background_image:
+      type: string
+      label: 'Background image'
+
+block.settings.home_advantage_block:
+  type: block_settings
+  label: 'Homepage advantage block settings'
+  mapping:
+    heading:
+      type: string
+      label: 'Heading'
+    description:
+      type: text
+      label: 'Description'
+    cta_text:
+      type: string
+      label: 'CTA text'
+    cta_link:
+      type: string
+      label: 'CTA link'
+    quality:
+      type: string
+      label: 'Quality label'
+    scalability:
+      type: string
+      label: 'Scalability label'
+    innovation:
+      type: string
+      label: 'Innovation label'
+    support:
+      type: string
+      label: 'Support label'
+
+block.settings.home_card_block:
+  type: block_settings
+  label: 'Homepage card block settings'
+  mapping:
+    heading:
+      type: string
+      label: 'Heading'
+    body:
+      type: text
+      label: 'Body text'
+    link_text:
+      type: string
+      label: 'Link text'
+    link_url:
+      type: string
+      label: 'Link URL'
+    image:
+      type: string
+      label: 'Image URL'
+    style_class:
+      type: string
+      label: 'Style class'
+
+block.settings.home_resource_block:
+  type: block_settings
+  label: 'Homepage resource block settings'
+  mapping:
+    heading:
+      type: string
+      label: 'Heading'
+    body:
+      type: text
+      label: 'Body text'
+    link_text:
+      type: string
+      label: 'Link text'
+    link_url:
+      type: string
+      label: 'Link URL'
+    image:
+      type: string
+      label: 'Image URL'
+
+block.settings.home_footer_block:
+  type: block_settings
+  label: 'Homepage footer block settings'
+  mapping:
+    branding_text:
+      type: text
+      label: 'Branding text'
+    phone:
+      type: string
+      label: 'Phone number'
+    phone_url:
+      type: string
+      label: 'Phone URL'
+    cta_text:
+      type: string
+      label: 'CTA text'
+    cta_link:
+      type: string
+      label: 'CTA link'
