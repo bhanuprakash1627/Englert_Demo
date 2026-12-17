@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Get latest code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Sync files to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -20,6 +20,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          timeout: 60000
           server-dir: /htdocs/
           dangerous-clean-slate: false
           exclude: |
@@ -27,6 +29,12 @@ jobs:
             **/.git*/**
             .ddev/**
             .github/**
+            temp_web/**
             *.sql
             *.zip
+            vendor/**
+            web/core/**
+            web/modules/contrib/**
+            web/themes/contrib/**
+            web/profiles/contrib/**
             web/sites/default/files/**
