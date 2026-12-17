@@ -22,11 +22,13 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           timeout: 60000
+          max-connections: 2
           server-dir: /htdocs/
           dangerous-clean-slate: false
           exclude: |
             **/.git*
             **/.git*/**
+            **/.htaccess
             .ddev/**
             .github/**
             temp_web/**
@@ -34,7 +36,10 @@ jobs:
             *.zip
             vendor/**
             web/core/**
+            web/autoload.php
             web/modules/contrib/**
             web/themes/contrib/**
             web/profiles/contrib/**
             web/sites/default/files/**
+            web/sites/default/settings.ddev.php
+            web/sites/default/settings.local.php

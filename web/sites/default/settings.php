@@ -90,7 +90,7 @@
  * ];
  * @endcode
  */
-$databases = [];
+// $databases = [];
 
 /**
  * Customizing database settings.
@@ -948,16 +948,20 @@ else {
   }
 
   // 3. Live InfinityFree Database & Host Settings
-  $databases['default']['default'] = [
-    'database' => 'if0_43701376_demo',
-    'username' => 'if0_43701376',
-    'password' => 'mXxrk3QSdheE',
-    'prefix' => '',
-    'host' => 'sql301.infinityfree.com',
-    'port' => '3306',
-    'driver' => 'mysql',
-    'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
-    'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+  $databases = [
+    'default' => [
+      'default' => [
+        'database' => 'if0_43701376_demo',
+        'username' => 'if0_43701376',
+        'password' => 'mXxrk3QSdheE',
+        'prefix' => '',
+        'host' => 'sql301.infinityfree.com',
+        'port' => '3306',
+        'driver' => 'mysql',
+        'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+        'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+      ],
+    ],
   ];
 
   $settings['trusted_host_patterns'] = [

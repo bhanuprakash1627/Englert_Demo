@@ -9,3 +9,5 @@ fix-vendor.php
 
 # Keep live uploaded media & compiled PHP cache untouched on server
 web/sites/default/files/
+web/sites/default/settings.ddev.php
+web/sites/default/settings.local.php
