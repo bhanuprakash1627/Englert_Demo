@@ -79,10 +79,10 @@ class HomeFooterBlock extends BlockBase {
         <div class="footer-col">
           <h3>Company</h3>
           <ul>
-            <li><a href="#">About Englert</a></li>
+            <li><a href="/about">About Englert</a></li>
             <li><a href="#">Locations</a></li>
             <li><a href="#">Careers</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="/contact">Contact</a></li>
             <li><a href="#">About Great Day Improvements</a></li>
           </ul>
         </div>
@@ -139,7 +139,7 @@ class HomeFooterBlock extends BlockBase {
             <li><a href="#">Visualizer</a></li>
             <li><a href="#">Certifications &amp; Courses</a></li>
             <li><a href="#">Catalogs</a></li>
-            <li><a href="#">Articles</a></li>
+            <li><a href="/articles/difference-between-galvalume-and-galvanized-metal-roofing-projects">Articles</a></li>
             <li><a href="#">Technical Details Center</a></li>
           </ul>
         </div>
